@@ -7,15 +7,13 @@ export default defineGkdApp({
     {
       key: 0,
       name: '限时-应用提示-取消安装确认',
-      enable: false,
-      desc: '点击取消',
+      enable: true,
+      desc: '询问是否取消安装时，点击右侧[取消]',
       fastQuery: true,
       matchTime: 20000,
       actionMaximum: 1,
       resetMatch: 'app',
-      // 当前仅处理取消安装后的二次确认弹窗。
-      // 待验证：取得首弹规则与快照后，在同一规则组内用 preKeys 衔接。
-      // 另一待验证方向：确认首弹 back 仅关闭弹窗后再替换首步，两种首步动作不能同时启用。
+      // 首次取消也可能由用户或其他订阅完成，二次确认按弹窗内容独立匹配。
       rules: [
         {
           key: 0,
@@ -25,9 +23,14 @@ export default defineGkdApp({
             '[id="android:id/message"][text="您确定要取消安装吗?"]',
             '[id="android:id/button1"][text="取消"][clickable=true][visibleToUser=true]',
           ],
-          snapshotUrls: 'https://i.gkd.li/i/34300807',
-          exampleUrls:
+          snapshotUrls: [
+            'https://i.gkd.li/i/34300807',
+            'https://i.gkd.li/i/36263316',
+          ],
+          exampleUrls: [
             'https://raw.githubusercontent.com/yanmuq/muqi_gkd/main/assets/screenshots/34300807.png',
+            'https://e.gkd.li/875308ff-2800-4080-a8b0-bc3991dd11b8',
+          ],
         },
       ],
     },

@@ -35,7 +35,7 @@ export default defineGkdApp({
       fastQuery: true,
       actionMaximum: 1,
       order: -10,
-      matchDelay: 1500,
+      matchDelay: 4500,
       matchTime: 5000,
       resetMatch: 'app',
       rules: [

@@ -71,5 +71,26 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 6,
+      name: '持续-更新提示-天气',
+      enable: true,
+      desc: '天气提示发现新版本时点击[以后再说]',
+      fastQuery: true,
+      activityIds: '.service.thirdupdate.ThirdUpdateActivity',
+      actionMaximum: 1,
+      resetMatch: 'match',
+      rules: [
+        {
+          matches: [
+            '[vid="name_textview"][text="天气"]',
+            '[id="android:id/alertTitle"][text="发现新版本"]',
+            '[id="android:id/button2"][text="以后再说"][clickable=true][visibleToUser=true]',
+          ],
+          snapshotUrls: 'https://i.gkd.li/i/36263294',
+          exampleUrls: 'https://e.gkd.li/532871e8-0c10-4859-ae9b-b6343f9f19ca',
+        },
+      ],
+    },
   ],
 });
