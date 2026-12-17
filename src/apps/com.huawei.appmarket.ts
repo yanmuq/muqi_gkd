@@ -77,6 +77,8 @@ export default defineGkdApp({
       enable: true,
       desc: '天气提示发现新版本时点击[以后再说]',
       fastQuery: true,
+      // 标题、应用名和按钮位于弹窗的不同分支。
+      matchRoot: true,
       activityIds: '.service.thirdupdate.ThirdUpdateActivity',
       actionMaximum: 1,
       resetMatch: 'match',
